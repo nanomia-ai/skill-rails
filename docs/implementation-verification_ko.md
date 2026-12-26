@@ -810,3 +810,7 @@ v2.4.0(E-057: 스킬을 글로 된 도구로 설계; 내용마다 주인 하나;
   - Codex `gpt-6-luna` medium: 첫 재작성 4판, 구조 개편 1판
   - Claude Opus 5.6 high: 구조 개편 2판
 - `unproven`: 최신 Codex에서 skill-rails의 시작률(설명은 바뀌지 않음), 압축 뒤 실제 행동, 대화형 TUI에서의 행동, sol 모델, Codex에서 새 원리의 효과(짝 비교 1 대 1).
+
+v2.4.0 release·설치: release commit `df247c2004137d0e5e5e2a0a162f04bce2578548`, annotated tag `v2.4.0`의 peeled commit이 같다(`git ls-remote`). 저장소 밖에서 공식 `npx skills@latest add nanomia-ai/skill-rails --global --skill skill-rails --agent codex claude-code --yes`로 설치했다(`~/.agents/skills/skill-rails`, Claude Code는 symlink, 설치기 평가 Gen Safe·Socket 0 alerts·Snyk Low). 설치본 내장 CLI의 `check --out`은 Node 24.18.0과 22.23.4에서 package `2.4.0`, tree `c8513e61701ae3e5d789a0bff1fed15c199da73c75138885765dc38835d12a2d`, artifact-intact였다. Codex 0.180의 `debug prompt-input`은 사용자 기본 CODEX_HOME에서 skill-rails를 `~/.agents/skills`에서 읽는다.
+- 배포 상태 그대로의 사용 1회: 격리 없이 사용자 설정 그대로 Claude Code 2.1.358 `claude -p` Opus 5.5 medium을 빈 저장소에서 돌렸다. "새 스킬을 처음부터" 과제의 Replies와 대체 문장을 썼다. AI는 `~/.claude/skills/skill-rails`(전역 v2.4.0)의 참고 문서를 읽었다. 여섯 항목이 모두 통과했고, 그중 새 두 항목은 산출물 전문으로 판정했다(Opus 5.6 high, 1회).
+- 시험용 임시 CODEX_HOME에 복사했던 인증 파일은 시험 뒤 지웠다.
