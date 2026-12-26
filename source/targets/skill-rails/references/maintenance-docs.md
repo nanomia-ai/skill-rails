@@ -1,6 +1,6 @@
 # Project maintenance documents
 
-A project that adopts the shape below owns these documents through its `AGENTS.md` from then on; later changes here do not reach it.
+This file sets up the recommended maintenance documents, read when the user chooses them for a new package or later asks for them. A project that adopts the shape below owns these documents through its `AGENTS.md` from then on; later changes here do not reach it.
 
 ## What a later session must recover from disk alone
 

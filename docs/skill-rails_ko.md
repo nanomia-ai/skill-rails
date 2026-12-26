@@ -34,6 +34,7 @@ Skill Rails는 AI가 사용할 독립적인 skill을 canonical source package에
 - Canonical source는 `source/`(manifest `source/skill-package.json`, target `source/targets/skill-rails/`), 선택형 판단 원문은 module `source/modules/skill-evolution-method_ko.md`(유지보수자와 저작 스킬이 함께 쓰는 단일 정본), generated tracked skill은 `skills/skill-rails/`다.
 - 저작 스킬은 고정 CLI closure(`embeddedCoreTooling: "authoring-cli-v1"`)를 `scripts/skill-rails-cli/`로 실어 sibling 없이 author→build→check→inspect를 한다.
 - 저작 흐름은 SOURCE ⇄ REVIEW → ROUTE → BUILD → TEST다. REVIEW는 기획이나 원문 변경을 사용자에게 결과로 내놓기 전, 그리고 빌드 직전(배포될 target 전체)에 서는 벽이다. 작성 AI가 그 스킬을 쓸 AI처럼 읽고, 저작 기준을 기억이 아니라 원문과 대조하고(E-056), 바꾸기 전 판과 비교해 퇴보를 찾는다. 깊이는 드리프트할 수 있는 만큼이고, 다른 에이전트는 사용자가 요청할 때만 쓴다. 빌드·시험·전달은 사용자가 요청할 때만 시작한다. 시험 과제와 실행 전에 정한 판정 항목은 target descriptor 옆 `tests/tasks.md`에 원본과 함께 두고(배포되지 않음) 변경마다 다시 쓴다(E-053). 스킬이 묻는 데 쓸 사용자의 답은 `Replies`로 실행 전에 적고, 여러 target을 거치는 과제는 매니페스트 옆 `tests/tasks.md`에 둔다(E-055).
+- 저작 지침은 스킬을 글로 된 도구로 설계한다. 글은 먼저 전체(목적·흐름·방향과 이유)를 알려 읽는 AI의 사고가 세부로 따라 들어가게 하고, 할 일과 배경·의도·경계를 주고, 단계는 결과가 바로 그 단계를 요구하거나 의도만으로 닿지 않는 곳에서만 지킬 확률이 높은 형태(예시·템플릿·도구)로 적는다. 실행은 벽(도구 검사, 저장 과제 항목, 리뷰)으로 확인한다. 글쓰기·도구·나누기 원리와 읽기 시험은 entry가 맡고, 방법 문서는 변경을 판단하는 방법을 맡는다. entry는 Claude Code가 압축 뒤 다시 붙이는 앞 약 5,000토큰 안(본문 19,600자 이하, 테스트가 지킴)에 두고, 참고 문서는 작업 단위로 나눈다: 시작·이전은 `new-package.md`, 패키지 구성과 각 스킬의 시작(이름·설명·시작 설정)은 `package-parts.md`, 도구는 `tools.md`, 경로·빌드·설치는 `build-and-deliver.md`, 시험·채택은 `test.md`, 시작 측정·조정은 `start-rate.md`(E-057).
 - 테스트 전용 pilot domain과 fixture는 `tests/fixtures/`에 있다.
 
 ## 배포와 권한

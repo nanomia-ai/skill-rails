@@ -3,7 +3,7 @@
   "targetId": "skill-rails",
   "entry": "SKILL.source.md",
   "imports": ["skill-evolution-method"],
-  "references": ["references/build-and-test.md", "references/maintenance-docs.md", "references/delivery.md", "references/tools.md", "references/new-package.md"],
+  "references": ["references/new-package.md", "references/package-parts.md", "references/tools.md", "references/build-and-deliver.md", "references/test.md", "references/start-rate.md", "references/maintenance-docs.md"],
   "headingIndex": "skill-evolution-method",
   "embeddedCoreTooling": "authoring-cli-v1"
 }

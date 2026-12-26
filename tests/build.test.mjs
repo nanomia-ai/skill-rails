@@ -94,18 +94,28 @@ test("authoring target materializes the skill evolution method and a semantic-fr
   assert.match(entry, /## Decide what a tool should own/u);
   assert.match(entry, /## Review before you present or build/u);
   assert.match(entry, /actually reads, runs, or writes something it does not declare/u);
-  assert.match(entry, /Treat a hand-off that these texts do not state as absent rather than inferring it/u);
+  assert.match(entry, /references\/package-parts\.md/u);
+  const packageParts = await readFile(join(left, "references", "package-parts.md"), "utf8");
+  assert.equal(packageParts, await readFile(resolve(repositoryRoot, "source/targets/skill-rails/references/package-parts.md"), "utf8"));
+  assert.match(packageParts, /a hand-off those texts do not state is absent/u);
+  assert.match(entry, /references\/start-rate\.md/u);
+  assert.equal(await readFile(join(left, "references", "start-rate.md"), "utf8"), await readFile(resolve(repositoryRoot, "source/targets/skill-rails/references/start-rate.md"), "utf8"));
+  // After compaction Claude Code re-attaches an invoked skill's body (frontmatter excluded) under a one-line base-directory header and cuts it past 5,000 tokens, estimated as characters / 4, about 19,900 characters once its truncation notice is counted; 19,600 leaves room for that header.
+  const entryBody = entry.slice(entry.indexOf("\n---", 3) + 4);
+  assert.ok(entryBody.length <= 19600, `SKILL.md body is ${entryBody.length} characters`);
   assert.match(entry, /references\/tools\.md/u);
   assert.deepEqual(await readFile(join(left, "references", "tools.md")), await readFile(resolve(repositoryRoot, "source/targets/skill-rails/references/tools.md")));
   assert.match(entry, /rely on an earlier reading of the source, or on a check or output made from it/u);
-  assert.match(entry, /Build and integrity checks prove only the properties they check/u);
   assert.match(entry, /references\/new-package\.md/u);
-  assert.match(entry, /references\/build-and-test\.md/u);
-  assert.deepEqual(await readFile(join(left, "references", "build-and-test.md")), await readFile(resolve(repositoryRoot, "source/targets/skill-rails/references/build-and-test.md")));
+  assert.match(entry, /references\/build-and-deliver\.md/u);
+  assert.deepEqual(await readFile(join(left, "references", "build-and-deliver.md")), await readFile(resolve(repositoryRoot, "source/targets/skill-rails/references/build-and-deliver.md")));
+  assert.match(await readFile(join(left, "references", "build-and-deliver.md"), "utf8"), /Build and integrity checks prove only the properties they check/u);
+  assert.match(entry, /references\/test\.md/u);
+  assert.deepEqual(await readFile(join(left, "references", "test.md")), await readFile(resolve(repositoryRoot, "source/targets/skill-rails/references/test.md")));
+  // start-rate parses tests/tasks.md by these exact fields, so the shape the AI copies must show them.
+  assert.match(await readFile(join(left, "references", "test.md"), "utf8"), /Start: named \| unnamed, should start \| unnamed, must not start/u);
   assert.match(entry, /references\/maintenance-docs\.md/u);
   assert.deepEqual(await readFile(join(left, "references", "maintenance-docs.md")), await readFile(resolve(repositoryRoot, "source/targets/skill-rails/references/maintenance-docs.md")));
-  assert.match(entry, /references\/delivery\.md/u);
-  assert.deepEqual(await readFile(join(left, "references", "delivery.md")), await readFile(resolve(repositoryRoot, "source/targets/skill-rails/references/delivery.md")));
   assert.deepEqual(await readFile(join(left, "references", "skill-evolution-method.index.json")), await readFile(join(right, "references", "skill-evolution-method.index.json")));
   const index = JSON.parse(await readFile(join(left, "references", "skill-evolution-method.index.json"), "utf8"));
   assert.equal(index.source.sha256, sha256(original));

@@ -788,3 +788,23 @@ E-056(리뷰가 기준을 기억이 아니라 원문과 대조): 리뷰 "Hold it
 v2.3.0 release 준비(E-055·E-056): 두 후보(commit `6ef82d0`)를 그대로 묶고 버전만 `2.3.0`으로 올렸다. 2회 빌드 tree `625f2e7fca343e7efa30aa14d70039c4ca7c924be739f9e8b7dc6d7695165994` 일치(원문은 `d8e2ef66…` 판과 같고 버전 문자열만 다르다), `check` artifactIntact·sourceCurrent true, `npm test` 46개 중 45 통과·1 건너뜀이 Node 22.23.4·24.18.0·26.13.0에서 같다. README는 사용자 요청이 없어 바꾸지 않았다.
 
 v2.3.0 release·설치: release commit `f406ae9f9247c4d18fad18cfe4cf7c8033a74cd0`, tag `v2.3.0`의 peeled commit이 같다(`git ls-remote`). 저장소 밖에서 공식 `npx skills@latest add nanomia-ai/skill-rails --global --skill skill-rails --agent codex claude-code --yes`로 설치했다(`~/.agents/skills/skill-rails`, Claude Code는 symlink). 설치본 내장 CLI를 Node 22.23.4로 돌린 `check --out`은 package `2.3.0`, tree `625f2e7f…`, artifact-intact였다. 설치본의 `start-rate`에 `--beside`가 있고 SKILL.md에 리뷰의 원문 대조 문장이 있으며, `tests/`는 실리지 않았다. 설치본으로 한 새 실사용 시험은 이번에 하지 않았다(행동 근거는 위 E-055 실제 호스트 측정).
+
+미배포 후보 E-057(스킬을 글로 된 도구로 설계; 내용마다 주인 하나; 참고 문서를 작업 단위로 재구성; entry를 압축 뒤에도 남는 크기로): 기준선 `5ebd7ec`. 빌드본 SKILL.md는 19,926자다(기준선 24,110자). 압축 뒤 다시 붙는 본문과 경로 한 줄은 약 19,485자로, 2.1.100 기준인 약 19,900자 안에 든다. 2회 빌드 tree `76dfd9d66478526743e5376d221dfff2f662050f2b4ffd0bb1eab2d16e6f868b` 일치, `skills/skill-rails`의 `check`는 artifactIntact·sourceCurrent true, `npm test`는 46개 중 45 통과·1 건너뜀(Node 24.18.0. 22·26은 이번에 돌리지 않음).
+- 작업 중 한 번, 지난 참고 문서 이름을 지우려고 생성된 `skills/skill-rails/references/`를 손으로 지웠다. 빌드가 `GENERATED_ARTIFACT_MODIFIED`로 거부했고, 그 nextAction대로 새 폴더에 빌드하고 `check`를 통과시킨 뒤 사본을 바꿨다.
+- 테스트 변경:
+  - 옮긴 문장의 고정 검사는 그 파일(package-parts.md, build-and-deliver.md)에서 확인한다.
+  - 새 참고 문서가 바이트 그대로 실리는지 본다.
+  - `test.md`가 `start-rate`가 읽는 `Start:` 형식 줄을 보이는지 본다.
+  - entry 본문(frontmatter 제외)이 19,600자 이하인지 본다.
+- 검수
+  - 문장 단위: 첫 재작성 3회(8·5·0곳), 구조 개편 뒤 3회(4·2·0곳), 독립 검토 반영 뒤 처음부터 다시 1회(추가 없음).
+  - 퇴보 대조: 기준선 entry, 참고 문서 다섯, 방법 문서와 문장 단위로, 이어서 코드 블록 단위로 대조했다. 블록 단위 대조는 검토가 템플릿 누락을 찾은 뒤에 더했다.
+  - 저장 과제 네 개의 Must hold를 원문 읽기로 따라갔다(작성 AI 자신의 읽기이며 새 AI 실행은 아님).
+- 외부 근거
+  - Claude Code 압축 처리(2.1.100 `cli.js`): 스킬은 각 5,000토큰(글자 수 ÷ 4로 어림)까지 본문과 경로 한 줄이 다시 붙고, 합계는 25,000토큰이다. 읽은 파일은 최근 5개(각 5,000토큰, 합 50,000토큰)이며, 파일을 고치거나 새로 쓰는 것도 최근 파일로 잡힌다. 2.1.358은 안내 문구 문자열까지만 확인했다.
+  - `inspect`는 빌드와 같은 `loadSourceGraph`로 원본을 검증한다(`src/core/cli.mjs`).
+  - Codex 0.180 `codex debug prompt-input`: 기본은 이름과 경로만이다. 이 PC의 0.171에서는 아직 기본값이 false다.
+- 독립 검토(모두 읽기 전용): 판정과 처리는 E-057에 있다. 원문은 저장소 밖 scratchpad에 있었고 커밋하지 않는다.
+  - Codex `gpt-6-luna` medium: 첫 재작성 4판, 구조 개편 1판
+  - Claude Opus 5.6 high: 구조 개편 2판
+- `unproven`: 새 원문 아래의 실제 작성·리뷰 행동(검토는 v2.3.0과 후보에서 "새 스킬을 처음부터" 과제를 돌려 비교하는 것을 가장 작은 시험으로 제안), 최신 Codex(0.176 이상)에서 skill-rails의 시작률, 압축 뒤 실제 행동, Node 22·26.
