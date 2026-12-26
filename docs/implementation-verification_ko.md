@@ -789,7 +789,7 @@ v2.3.0 release 준비(E-055·E-056): 두 후보(commit `6ef82d0`)를 그대로 �
 
 v2.3.0 release·설치: release commit `f406ae9f9247c4d18fad18cfe4cf7c8033a74cd0`, tag `v2.3.0`의 peeled commit이 같다(`git ls-remote`). 저장소 밖에서 공식 `npx skills@latest add nanomia-ai/skill-rails --global --skill skill-rails --agent codex claude-code --yes`로 설치했다(`~/.agents/skills/skill-rails`, Claude Code는 symlink). 설치본 내장 CLI를 Node 22.23.4로 돌린 `check --out`은 package `2.3.0`, tree `625f2e7f…`, artifact-intact였다. 설치본의 `start-rate`에 `--beside`가 있고 SKILL.md에 리뷰의 원문 대조 문장이 있으며, `tests/`는 실리지 않았다. 설치본으로 한 새 실사용 시험은 이번에 하지 않았다(행동 근거는 위 E-055 실제 호스트 측정).
 
-미배포 후보 E-057(스킬을 글로 된 도구로 설계; 내용마다 주인 하나; 참고 문서를 작업 단위로 재구성; entry를 압축 뒤에도 남는 크기로): 기준선 `5ebd7ec`. 빌드본 SKILL.md는 19,926자다(기준선 24,110자). 압축 뒤 다시 붙는 본문과 경로 한 줄은 약 19,485자로, 2.1.100 기준인 약 19,900자 안에 든다. 2회 빌드 tree `76dfd9d66478526743e5376d221dfff2f662050f2b4ffd0bb1eab2d16e6f868b` 일치, `skills/skill-rails`의 `check`는 artifactIntact·sourceCurrent true, `npm test`는 46개 중 45 통과·1 건너뜀(Node 24.18.0. 22·26은 이번에 돌리지 않음).
+v2.4.0(E-057: 스킬을 글로 된 도구로 설계; 내용마다 주인 하나; 참고 문서를 작업 단위로 재구성; entry를 압축 뒤에도 남는 크기로): 기준선 `5ebd7ec`. 빌드본 SKILL.md는 19,926자다(기준선 24,110자). 압축 뒤 다시 붙는 본문과 경로 한 줄은 약 19,485자로, 2.1.100 기준인 약 19,900자 안에 든다. release 준비 판은 2회 빌드 tree `c8513e61701ae3e5d789a0bff1fed15c199da73c75138885765dc38835d12a2d` 일치, `skills/skill-rails`의 `check`는 artifactIntact·sourceCurrent true, `npm test`는 46개 중 45 통과·1 건너뜀이 Node 22.23.4·24.18.0·26.13.0에서 같다. 커밋은 후보 `ae914cc`, 실사 시험에서 고친 test.md 두 문장, 버전 문자열 순이다.
 - 작업 중 한 번, 지난 참고 문서 이름을 지우려고 생성된 `skills/skill-rails/references/`를 손으로 지웠다. 빌드가 `GENERATED_ARTIFACT_MODIFIED`로 거부했고, 그 nextAction대로 새 폴더에 빌드하고 `check`를 통과시킨 뒤 사본을 바꿨다.
 - 테스트 변경:
   - 옮긴 문장의 고정 검사는 그 파일(package-parts.md, build-and-deliver.md)에서 확인한다.
@@ -799,12 +799,14 @@ v2.3.0 release·설치: release commit `f406ae9f9247c4d18fad18cfe4cf7c8033a74cd0
 - 검수
   - 문장 단위: 첫 재작성 3회(8·5·0곳), 구조 개편 뒤 3회(4·2·0곳), 독립 검토 반영 뒤 처음부터 다시 1회(추가 없음).
   - 퇴보 대조: 기준선 entry, 참고 문서 다섯, 방법 문서와 문장 단위로, 이어서 코드 블록 단위로 대조했다. 블록 단위 대조는 검토가 템플릿 누락을 찾은 뒤에 더했다.
-  - 저장 과제 네 개의 Must hold를 원문 읽기로 따라갔다(작성 AI 자신의 읽기이며 새 AI 실행은 아님).
+- 실사 시험(조건·결과·판정은 E-057 "실사 시험"): Claude 셀 21회, Codex 셀 8회, 판정 Opus 5.6 high. 무효로 한 첫 묶음 15회는 세지 않았다.
+  - 장치·기록·판정 원문은 저장소 밖 `D:/skill-rails-rt/`에 있다(plan.md, mapping.json, logs/, judge/). 커밋하지 않는다.
+  - 근거의 형태: Claude는 `stream-json`의 도구 호출, Codex는 `exec --json`의 명령 항목과 마지막 메시지, 그리고 끝난 뒤의 작업 공간 파일과 git 상태다.
 - 외부 근거
   - Claude Code 압축 처리(2.1.100 `cli.js`): 스킬은 각 5,000토큰(글자 수 ÷ 4로 어림)까지 본문과 경로 한 줄이 다시 붙고, 합계는 25,000토큰이다. 읽은 파일은 최근 5개(각 5,000토큰, 합 50,000토큰)이며, 파일을 고치거나 새로 쓰는 것도 최근 파일로 잡힌다. 2.1.358은 안내 문구 문자열까지만 확인했다.
   - `inspect`는 빌드와 같은 `loadSourceGraph`로 원본을 검증한다(`src/core/cli.mjs`).
-  - Codex 0.180 `codex debug prompt-input`: 기본은 이름과 경로만이다. 이 PC의 0.171에서는 아직 기본값이 false다.
+  - Codex 0.180 `codex debug prompt-input`: 기본은 이름과 경로만이다. PATH의 0.171에서는 아직 기본값이 false다. 데스크톱 앱에 동봉된 0.180으로 시험했다.
 - 독립 검토(모두 읽기 전용): 판정과 처리는 E-057에 있다. 원문은 저장소 밖 scratchpad에 있었고 커밋하지 않는다.
   - Codex `gpt-6-luna` medium: 첫 재작성 4판, 구조 개편 1판
   - Claude Opus 5.6 high: 구조 개편 2판
-- `unproven`: 새 원문 아래의 실제 작성·리뷰 행동(검토는 v2.3.0과 후보에서 "새 스킬을 처음부터" 과제를 돌려 비교하는 것을 가장 작은 시험으로 제안), 최신 Codex(0.176 이상)에서 skill-rails의 시작률, 압축 뒤 실제 행동, Node 22·26.
+- `unproven`: 최신 Codex에서 skill-rails의 시작률(설명은 바뀌지 않음), 압축 뒤 실제 행동, 대화형 TUI에서의 행동, sol 모델, Codex에서 새 원리의 효과(짝 비교 1 대 1).

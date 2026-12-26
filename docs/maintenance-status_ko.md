@@ -2,11 +2,11 @@
 
 문서 상태: 교체형 현재 snapshot. 버전별 경과는 Git, 결정은 `docs/plan/implementation-evolution-plan_ko.md`, 증거는 `docs/implementation-verification_ko.md`가 소유한다.
 
-최종 갱신: 2026-12-26 KST — 미배포 후보 E-057(스킬을 글로 된 도구로 설계: 전체 먼저, 의도가 판단을 이끎; 내용마다 주인 하나; 참고 문서를 작업 단위로 재구성; entry 본문 19,600자 이하). 마지막 release는 v2.3.0이다.
+최종 갱신: 2026-12-26 KST — v2.4.0 release(E-057: 스킬을 글로 된 도구로 설계: 전체 먼저, 의도가 판단을 이끎; 내용마다 주인 하나; 참고 문서를 작업 단위로 재구성; entry 본문 19,600자 이하). 실사 시험을 거쳐 배포했다.
 
 ## 현재 위치
 
-- Root와 authoring package version은 `2.3.0`, Node 범위는 `>=22`(E-052), 외부 runtime dependency는 없다. 마지막 공개·설치 버전은 `v2.3.0`이며 공식 경로는 `nanomia-ai/skill-rails` repository의 `npx skills@latest`다. npm registry publish는 하지 않았다. 라이선스는 Apache-2.0(루트 `LICENSE`, 배포 SKILL.md frontmatter)이다.
+- Root와 authoring package version은 `2.4.0`, Node 범위는 `>=22`(E-052), 외부 runtime dependency는 없다. 마지막 공개·설치 버전은 `v2.4.0`이며 공식 경로는 `nanomia-ai/skill-rails` repository의 `npx skills@latest`다. npm registry publish는 하지 않았다. 라이선스는 Apache-2.0(루트 `LICENSE`, 배포 SKILL.md frontmatter)이다.
 - v2.0.0은 기계적 분리를 mode가 아니라 선언한 도구로 표현한다(E-042). 원문 형식은 `schemaVersion: 2`이고 v1 원문은 전환 안내와 함께 거부한다. 산문 target 산출물은 `SKILL.md`·`references/`·선언한 도구·receipt뿐이며, record runtime은 `record`를 선언한 target에만 있다. `prepare-record`·observer·packet·fallback은 제품에서 제거됐고 재현은 tag `v1.3.7`에서 한다.
 - 저작 스킬은 작업 흐름도, "Decide what a tool should own"의 기준, "Split the work", "Write prose another AI can act on", "Review before you present or build"를 entry에 둔다. entry는 압축 뒤 Claude Code가 다시 붙이는 범위 안(본문 19,600자 이하, 테스트가 지킴)에 둔다(E-057). 나머지는 이렇게 둔다.
   - 도구가 값을 하는지 저울질, 설계·연결, record 작성: `references/tools.md`
@@ -15,17 +15,17 @@
   - 새 package 시작: `references/new-package.md`
   - 경로·빌드·증명·기록·설치: `references/build-and-deliver.md`. 시험·채택: `references/test.md`. 시험 과제는 target descriptor 옆 `tests/tasks.md`에 원본과 함께 두며 배포되지 않는다(E-053).
 - Canonical authoring source는 `source/`(manifest `source/skill-package.json`, target `source/targets/skill-rails/`), 선택형 판단 원문은 module `source/modules/skill-evolution-method_ko.md`, generated tracked skill은 `skills/skill-rails/`다. 테스트 전용 pilot과 fixture는 `tests/fixtures/`에 있다. v1 마일스톤 결과(`evals/`)와 v0.4.3 legacy capsule(`legacy/`)은 tag `v2.0.8`의 같은 경로에서 복구한다.
-- 기본 `npm test`는 46개 중 45 pass, 1 skip(호스트 symlink 권한)이다. v2.3.0은 Node 22·24·26에서 같았고, 미배포 후보 E-057은 Node 24에서만 돌렸다. 구조 검사는 fresh AI 행동이나 실제 effect를 대신 증명하지 않는다. 실제 installer·Claude Code·Codex로 한 bounded 실사용 관찰은 `docs/implementation-verification_ko.md` v2.0.0 절에 있다.
+- 기본 `npm test`는 46개 중 45 pass, 1 skip(호스트 symlink 권한)이다. Node 22·24·26에서 같다. 구조 검사는 fresh AI 행동이나 실제 effect를 대신 증명하지 않는다. 실제 installer·Claude Code·Codex로 한 bounded 실사용 관찰은 `docs/implementation-verification_ko.md` v2.0.0 절에 있다.
 
 ## 정확한 다음 진입
 
-1. 미배포 후보 E-057: 스킬을 글로 된 도구로 설계하는 원리를 entry 도입부와 "Write prose"(전체 먼저, 의도가 판단을 이끎, 벽, 내용에 맞는 형식)에 세웠다. 같은 원리가 방법 문서와 겹치던 곳은 entry를 주인으로 정했다. 참고 문서는 작업 단위(build-and-deliver, test, package-parts, start-rate)로 다시 짰다. entry는 24,110자에서 19,926자가 되었다(압축 뒤 다시 붙는 본문 약 19,485자). 저장 과제에 새 원리를 확인하는 항목을 더할지는 사용자 결정을 기다린다.
+1. v2.4.0(E-057) 배포 뒤: 다음 변경은 실제 사용에서 나온 실패 장면에서 시작한다. 실사 시험이 남긴 두 버전 공통의 약점(판정어 번역, 이름 과제를 경로로 넘기는 시험, 대체 문장을 위임으로 받아 기록 문서 생성, Codex gpt-6-luna가 저장된 입력으로 회귀를 찾지 못함)은 반복될 때만 다룬다.
 2. 추가 synthetic flow, matrix, schema, harness를 열지 않는다. 두 번째 record 출력이나 다중 파일 안전 기록의 실제 필요, 도구 증식 신호, 설치 route의 도구 손실이 관찰되면 E-042의 재검토 조건으로 돌아간다.
 3. Force/history rewrite는 계속 금지한다. legacy capsule과 v1 결과의 HEAD 삭제는 승인되어 수행했으며(E-049), 복원은 별도 승인이 필요하다. README는 사용자가 요청할 때만 바꾼다(v2.2.0에서 현재 제품 기준으로 새로 씀).
 
 ## 아직 unproven
 
-- E-057: 새 원문 아래의 실제 작성·리뷰 행동, 최신 Codex(이름만 보임)에서 skill-rails의 시작률, 압축 뒤 잘림이 사라진 효과
+- E-057: 최신 Codex(이름만 보임)에서 skill-rails의 시작률, 압축 뒤 실제 행동, 대화형 TUI의 행동, sol 모델, Codex에서 새 원리의 효과
 
 - 반복성, 도구 채택의 산문 대비 총비용·품질 효과, 대화형 Codex의 질문 뒤 정지, 고친 description의 선택 효과
 - 진화 방법 원문의 탐색 이득, 넓은 host 행동, 저작 과정 효율 — 이전 버전에서 이어진 `unproven`
