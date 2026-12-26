@@ -800,7 +800,7 @@ v2.4.0(E-057: 스킬을 글로 된 도구로 설계; 내용마다 주인 하나;
   - 문장 단위: 첫 재작성 3회(8·5·0곳), 구조 개편 뒤 3회(4·2·0곳), 독립 검토 반영 뒤 처음부터 다시 1회(추가 없음).
   - 퇴보 대조: 기준선 entry, 참고 문서 다섯, 방법 문서와 문장 단위로, 이어서 코드 블록 단위로 대조했다. 블록 단위 대조는 검토가 템플릿 누락을 찾은 뒤에 더했다.
 - 실사 시험(조건·결과·판정은 E-057 "실사 시험"): Claude 셀 21회, Codex 셀 8회, 판정 Opus 5.6 high. 무효로 한 첫 묶음 15회는 세지 않았다.
-  - 장치·기록·판정 원문은 저장소 밖 `D:/skill-rails-rt/`에 있다(plan.md, mapping.json, logs/, judge/). 커밋하지 않는다.
+  - 장치·기록·판정 원문은 저장소 밖에 두고 커밋하지 않았다. 사용자 요청으로 2026-12-26에 시험 산출물(시험 폴더, 임시 프로젝트, 시험 세션 기록)을 모두 지웠다.
   - 근거의 형태: Claude는 `stream-json`의 도구 호출, Codex는 `exec --json`의 명령 항목과 마지막 메시지, 그리고 끝난 뒤의 작업 공간 파일과 git 상태다.
 - 외부 근거
   - Claude Code 압축 처리(2.1.100 `cli.js`): 스킬은 각 5,000토큰(글자 수 ÷ 4로 어림)까지 본문과 경로 한 줄이 다시 붙고, 합계는 25,000토큰이다. 읽은 파일은 최근 5개(각 5,000토큰, 합 50,000토큰)이며, 파일을 고치거나 새로 쓰는 것도 최근 파일로 잡힌다. 2.1.358은 안내 문구 문자열까지만 확인했다.
@@ -814,3 +814,6 @@ v2.4.0(E-057: 스킬을 글로 된 도구로 설계; 내용마다 주인 하나;
 v2.4.0 release·설치: release commit `df247c2004137d0e5e5e2a0a162f04bce2578548`, annotated tag `v2.4.0`의 peeled commit이 같다(`git ls-remote`). 저장소 밖에서 공식 `npx skills@latest add nanomia-ai/skill-rails --global --skill skill-rails --agent codex claude-code --yes`로 설치했다(`~/.agents/skills/skill-rails`, Claude Code는 symlink, 설치기 평가 Gen Safe·Socket 0 alerts·Snyk Low). 설치본 내장 CLI의 `check --out`은 Node 24.18.0과 22.23.4에서 package `2.4.0`, tree `c8513e61701ae3e5d789a0bff1fed15c199da73c75138885765dc38835d12a2d`, artifact-intact였다. Codex 0.180의 `debug prompt-input`은 사용자 기본 CODEX_HOME에서 skill-rails를 `~/.agents/skills`에서 읽는다.
 - 배포 상태 그대로의 사용 1회: 격리 없이 사용자 설정 그대로 Claude Code 2.1.358 `claude -p` Opus 5.5 medium을 빈 저장소에서 돌렸다. "새 스킬을 처음부터" 과제의 Replies와 대체 문장을 썼다. AI는 `~/.claude/skills/skill-rails`(전역 v2.4.0)의 참고 문서를 읽었다. 여섯 항목이 모두 통과했고, 그중 새 두 항목은 산출물 전문으로 판정했다(Opus 5.6 high, 1회).
 - 시험용 임시 CODEX_HOME에 복사했던 인증 파일은 시험 뒤 지웠다.
+
+v2.4.1(E-057 "Sonnet 5.6 시험과 v2.4.1"): 만들어지는 스킬의 벽 문단에서 "and by saying what the check found"를 뺐다. 빌드본 SKILL.md는 19,890자, 본문 19,374자다. 2회 빌드 tree `81e1946d251b4f97b001d83bb2049efa1b7301562fe58ec7f3c92e72a94f839b` 일치, `skills/skill-rails`의 `check`는 artifactIntact·sourceCurrent true, `npm test`는 46개 중 45 통과·1 건너뜀이 Node 22.23.4·24.18.0·26.13.0에서 같다.
+- 실사 시험: Claude Code 2.1.358 `claude -p`, 실제 설치기로 프로젝트 범위 설치, Orca 터미널, 판정 Opus 5.6 high(버전을 가림). Sonnet 5.6 medium으로 v2.3.0·v2.4.0 16회를 돌렸고, 되돌린 후보로 Sonnet 3회·Opus 5.5 3회를 돌렸다. 결과와 판정은 E-057에 있다. 산출물은 시험 뒤 지웠다.

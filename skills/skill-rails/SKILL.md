@@ -90,7 +90,7 @@ Apply §5 and §9 of `references/skill-evolution-method.md` before adding a rule
 
 ### Put a wall where the work can go wrong
 
-A wall is what a wrong turn hits and what lets someone trust the work was understood and done: a tool's check, a saved test's item, or a boundary a reviewer can test. Where a skill's own result can drift from its criteria — a document, a plan, a review — end its work by checking that result against those criteria before presenting it, and by saying what the check found: with a tool where *Decide what a tool should own* gives one, by a reread against the criteria for the rest. The wall belongs where the drift happens.
+A wall is what a wrong turn hits and what lets someone trust the work was understood and done: a tool's check, a saved test's item, or a boundary a reviewer can test. Where a skill's own result can drift from its criteria — a document, a plan, a review — end its work by checking that result against those criteria before presenting it: with a tool where *Decide what a tool should own* gives one, by a reread against the criteria for the rest. The wall belongs where the drift happens.
 
 ### Give each block the form its content asks
 
