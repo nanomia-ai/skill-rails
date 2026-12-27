@@ -4,7 +4,9 @@ How to keep a set of skills consistent, how to leave a later session what it nee
 
 ## Several skills
 
-Each skill is installed and read alone, so whatever it needs must be inside its own folder. Two things break as a set grows: copies of shared text drift apart, and one skill hands over something the next was never told to expect.
+Each skill can be installed and read alone, so what it needs belongs inside its own folder. Two things break as a set grows: copies of shared text drift apart, and one skill hands over something the next was never told to expect.
+
+**Skills that always stay together.** In one project, a skill may run a script in the folder beside it instead of holding a copy, which keeps an exact rule in one place. Say so in both skills, and have it stop with a clear message when the other is missing. Before one of them goes anywhere alone, give it what it needs.
 
 **Shared files.** When several skills need the same contract, form, or script, each folder keeps its own identical copy at the same path. Change every copy in the same edit. Before relying on one, run `scripts/check-skill.mjs` on all the folders; if copies already differ, find out which one is right, from the history or the user, and bring them together before going on, even if the request was about something else. If the project has no check that fails when copies differ, suggest a small one, so that a session without this skill is stopped as well. Share only what must be the same in every skill; what one skill alone reads belongs to it.
 
