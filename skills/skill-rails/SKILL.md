@@ -39,11 +39,11 @@ Join where the user is, and open these only when their moment comes:
 
 ## Understand
 
-Start from what is already there. When the user wants a conversation or notes turned into a skill, take the steps, the inputs and results, and above all the corrections they made, since those show where an AI goes wrong on its own.
+Start from what is already there. When the user wants a conversation or notes turned into a skill, take the steps, the inputs and results, and above all the corrections they made, since those show where an AI goes wrong on its own. If nothing shows what a good result looks like, ask for one real example.
 
 Read the request for the outcome and the limits the user set. A method they name is one way to get there unless they made it a limit; if you have grounds for a better one, say so. Ask only what you cannot find out and what would change the skill, in one round, with the answer you would choose. Decide the rest yourself and tell them what you decided. The purpose and scope stay theirs.
 
-Then settle what the skill has to add. A capable AI already knows how to work; what it lacks is this user's rules, forms, facts, and the traps they have met. Write those and leave out what it would do anyway. Some needs belong elsewhere: a fact every session needs goes in the project's `CLAUDE.md` or `AGENTS.md`, and an action that must happen every time without exception goes in a hook, because a skill is read and judged, not enforced.
+Then settle what the skill has to add. A capable AI already knows how to work; what it lacks is this user's rules, forms, facts, and the traps they have met. Write those. Where the user wants the work to go a certain way, say so in a few words even if an AI usually goes that way unasked, since the next run or another model may not; leave out how to do what it already knows. Look up outside facts, such as how an API behaves, instead of recalling them. Some needs belong elsewhere: a fact every session needs goes in the project's `CLAUDE.md` or `AGENTS.md`, and an action that must happen every time without exception goes in a hook, because a skill is read and judged, not enforced.
 
 A skill does what its description says and nothing the user would be surprised by. Keep secrets out of it, and have it ask before an effect the user has not chosen, such as sending, paying, publishing, or deleting.
 
@@ -73,9 +73,9 @@ Call each thing by one name throughout. Use no name that only your conversation 
 
 ## Change
 
-Make sure you have the original. A folder placed by an installer, a plugin, or claude.ai sync is a copy that its next update overwrites, so find where it comes from. If Git does not hold the current version, keep a copy to compare with and return to, outside any folder a host reads skills from. Make a large change to a skill in daily use in such a copy too, and put it in place once it is checked, so that nobody runs it half changed.
+Make sure you have the original. A folder placed by an installer, a plugin, or claude.ai sync is a copy that its next update overwrites, so find where it comes from, and ask before replacing one that was edited by hand. If Git does not hold the current version, keep a copy to compare with and return to, outside any folder a host reads skills from. Make a large change to a skill in daily use in such a copy too, and put it in place once it is checked, so that nobody runs it half changed.
 
-Read the whole skill before editing it, along with any skill it shares files or hands work to. Place anything new by *Compose* and *Write*, as if it had been there from the start, and correct what it makes untrue. For a fault, ask first what let it happen. It may be a missing condition, a sentence that invited the mistake, two rules that pull apart, exact work left to prose, or nothing in the skill at all. What the user reports is evidence of the cause, not the wording of the rule.
+Read the whole skill before editing it, along with any skill it shares files or hands work to. Place anything new by *Compose* and *Write*, as if it had been there from the start, and correct what it makes untrue. For a fault, ask first what let it happen, and whether the same cause is at work elsewhere. The cause may be a missing condition, a sentence that invited the mistake, two rules that pull apart, exact work left to prose, or nothing in the skill at all. What the user reports is evidence of the cause, not the wording of the rule.
 
 Make the smallest change that does it:
 
@@ -84,11 +84,11 @@ Make the smallest change that does it:
 - When a value, a name, a file, a behavior, or the place of a text changes, find every place that states it, relies on it, or points to it by name: entry, references, scripts, templates, tests, other skills. Leave no old version behind.
 - When the same sentence needs a third fix, stop rewording. Say in one sentence what the problem is, and look for a missing condition, a wrong home, work that belongs to a script, or a purpose the user has not settled.
 
-To shorten a skill, first list what its rules make the reader do, then show where each one lives afterward. What can go is repetition, what a capable AI does unprompted, and cases an intent already covers. A rule whose reason you do not know is not yet shown to be useless; look for the reason or ask.
+To shorten a skill, first list what its rules make the reader do, then show where each one lives afterward. What can go is repetition, explanations of what a capable AI knows how to do, and cases an intent already covers; a direction the user wants stays, in a few words. A rule whose reason you do not know is not yet shown to be useless; look for the reason or ask.
 
 ## Check
 
-Do this yourself before you present a new skill or a change, sized to what could go wrong; a typo needs one reread in place. Check against the files as they are now, not your memory of them.
+Do this yourself before you present a new skill, a change, or a plan for one, sized to what could go wrong; a typo needs one reread in place. Check against the files as they are now, not your memory of them.
 
 1. **Follow a real task.** Take the usual one, and one that touches what you changed. Start at `SKILL.md` with only what the using AI would have, and credit only what a line says. Note what it opens, runs, skips, and has to guess. A file opened for nothing, a guess that changes the result, or a step nothing leads to is a finding.
 2. **Compare with what it answers and replaces.** Everything the user asked for or gave in notes is there. For a change, go through the old text too: everything it made the reader do is still done, or you can say why it is no longer needed.
@@ -103,4 +103,4 @@ If a wrong change would be costly, or your fixes keep failing on the same assump
 
 Tell the user, in their language and in words that need no knowledge of this skill, what the skill now does or does differently, what you decided for them, what you checked and found, and what is still unknown, including an installed copy that still holds the old version. Reading a skill does not show that an AI follows it, and one good run does not show that it always will, so say which of these you have. When only use can settle an open point, offer the smallest trial that would.
 
-Commit, publish, or install for others only when the user asks.
+Commit, publish, or install for others only when the user asks, and check the whole skill before it goes out.

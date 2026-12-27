@@ -34,6 +34,6 @@ Claude Code has further fields, such as `allowed-tools`, `context: fork`, and `p
 
 Both follow a linked folder, so one folder can serve both hosts; a real copy is the fallback where links do not work, and then the copies must be kept the same.
 
-Cowork and cloud sessions do not read `~/.claude/skills/`. A skill meant for them goes into the user's claude.ai account, uploaded as a ZIP of the folder, or into the repository.
+Cowork and cloud sessions do not read `~/.claude/skills/`. A skill meant for them goes into the user's claude.ai account, uploaded as a ZIP of the folder without its `evals/`, or into the repository.
 
 To share a skill beyond that, keep it in a repository as `skills/<name>/`. From there an installer such as `npx skills add <owner>/<repository>` reads it, and a plugin manifest can be added beside it. Look up the current rules of the chosen way before writing its files, add only what that way requires, and compare the installed copy with the original file by file, since some installers skip or rewrite files. Everything in the folder reaches every user, so keep tests, notes, and history outside it.
