@@ -1,128 +1,106 @@
 ---
 name: skill-rails
-description: Design, build, and maintain standalone AI skills from a canonical source package, with prose for judgment and declared tools for exact work, built deterministically into skill folders. Use when creating, changing, splitting, testing, or delivering an AI skill as a source package (`skill-package.json`), including starting a project's first one or bringing an existing skill folder under source, or when a built skill's delivery or evidence is in question.
+description: Create, change, and maintain AI agent skills (SKILL.md folders) for Claude Code and Codex. Decides what becomes a script and what stays prose, what every run reads and what waits in a reference, and how to change a skill without losing rules or piling up patches. Use whenever a skill is created, made from a conversation or notes, edited, fixed after a bad run, split, merged, shortened, reviewed, tested, or made to start more reliably, including several skills that share files or hand work to one another.
 license: Apache-2.0
 ---
-<!-- generated; do not edit; source: targets/skill-rails/SKILL.source.md; receipt: .skill-rails-build.json -->
 
 # Skill Rails
 
-Skill Rails designs one standalone AI skill as a small canonical source package and builds it into a skill folder when the user asks. A skill is a working tool made of text, with scripts for exact work. The user decides what it is for; the AI that uses it reads and carries it out later, from the skill and its task's inputs alone, without the conversation that shaped it. Judge every choice by what it leads that AI to understand, decide, and do, not by how it reads to you and the user. Prose carries what needs meaning and stays with the AI or user; tools you declare carry what can be decided exactly.
+A skill is a working tool made of text, with scripts for the exact parts. The user decides what it is for. The AI that uses it comes later: it sees the skill and one task, and nothing of the conversation that shaped them. Judge every choice by what it leads that AI to understand, decide, and do, not by how it reads to you, who already know what was meant.
 
-Write for that AI the way this skill is written: the whole first — what it is for, how its parts flow, the direction and why — so its thinking enters each detail knowing where it fits; the route left to its judgment, with specifics only where the result needs exactly that step; and walls where the work can go wrong (*Write prose another AI can act on*).
+A good skill does its job on the fiftieth run and is still clear after the tenth change. The first comes from giving each part of the work to what does it best and from text the next AI can reason from. The second comes from changing what caused a problem instead of adding a rule beside it. Both fail quietly, because an AI writing a skill fills gaps with guesses, answers each incident with one more rule, and believes the draft says what it meant. The check before you present is there to catch that.
 
-## The work cycle
+The skill folder is the original. Edit it directly; there is no build and no second copy to keep in step.
 
-```text
-start or resume
- ├─ new package, or an existing skill brought under source ──→ references/new-package.md
- └─ existing package ──→ read the project's recorded state
-        │
-        ▼
-SOURCE  design and refine with the user, over as many passes as needed; nothing is built      § Author or change one target
-        │  a plan or change is ready to present, or the user asks to build or test
-        ▼
-REVIEW  read it yourself as the AI that uses it would, hold it to this skill, check for regressions; before a build, the whole target as it will ship      § Review before you present or build
-        │  a finding ──→ fix at the owner, then REVIEW again from the entry
-        │  nothing left to fix ──→ present the result with how it was reviewed and what that found
-        │  nothing left to fix, and a build or test was asked                § Build, test, and deliver when the user asks
-        ▼
-ROUTE   recorded? ── no ──→ references/build-and-deliver.md: user chooses among routes A–D ──→ record it
-        │
-        ▼
-BUILD   source ──→ the standalone skill folder the route needs      references/build-and-deliver.md
-        │  build or check returns ERROR ──→ stop and follow its nextAction
-        │  when a test was asked
-        ▼
-TEST    put it in place on this machine by the route ──→ a fresh AI uses it on the target's saved test tasks      references/test.md
-        │  the run falls short ──→ keep what it showed and resolve the cause at its owner; a source fix returns to SOURCE
-        ▼
-back to SOURCE: a later change is a source change; built and installed copies stay behind until rebuilt and put in place again
-```
-
-Join the cycle where the user is. When the user chooses or later asks for the recommended maintenance documents, set them up with `references/maintenance-docs.md`. Before an authoring or maintenance judgment, read §§0–0.1 of `references/skill-evolution-method.md` (the method), choose any further sections from its routing table by the decision at hand, and set how deep to go with its §2; its `.index.json` only locates byte ranges and defines no meaning or task list.
-
-## Work from canonical source
-
-- Change the file that owns the behavior — manifest, target descriptor, entry, module, reference, tool, or record file — never generated output or runtime state; a folder carrying `.skill-rails-build.json` is generated and never hand-edited.
-- Declare only the modules, references, tools, `files`, and record files a target actually uses; the build refuses anything undeclared, unknown, outside the package root, or colliding.
-- Use exact IDs and paths, and infer no requirement, check, effect, or causal relationship the source does not declare.
-- Before you rely on an earlier reading of the source, or on a check or output made from it, or on a reference read earlier, for a later decision or a final report, reread what it rested on, unless those files have not changed since and you can still quote what you rely on.
-
-## Author or change one target
-
-1. Inspect before editing: when the package exists, query it or the target by exact ID with the CLI's `inspect` (*Repository operations*), then the owner you will change and its consumers. If a target actually reads, runs, or writes something it does not declare, add the declaration at its canonical owner.
-2. Read the request for what the user wants — the outcome and the constraints they set — rather than its words alone: a way they name to reach the outcome is one option to weigh against it, unless they made it a constraint. With grounds for a better way, propose it; ask when an unclear purpose would change the work; changes of purpose or scope stay the user's decision (method §§1, 5). Then state the user burden to remove, the meaning that must remain with the AI or user, the observable result, and what stays out of scope.
-3. Choose the smallest form that delivers it and write it with *Decide what a tool should own*, *Split the work*, and *Write prose another AI can act on*, giving every purpose, rule, declaration, tool, and evidence claim one canonical owner.
-4. Before you present the plan or the change, review it with *Review before you present or build*.
-
-## Decide what a tool should own
-
-A tool is a script you write into the source; the build ships it in the skill's `scripts/` folder, and the AI runs it rather than reading it. Give a step to a tool when its result can be decided exactly from inputs the tool can read or be given — files, git state, values the AI already holds — and getting it wrong would change what gets written, which step comes next, or whether the work is accepted. Keep in prose whatever needs meaning: purpose, which case applies, whether something is complete or good enough, whether an action is safe or permitted, trade-offs. When one step needs both, split it there: the AI makes the judgment and passes it to the tool, which does the exact remainder — totaling what the AI categorized, writing the status the AI decided. A tool is consistent, not infallible: it settles only what it checks.
-
-When a step meets that test, or a judged result must land in a file others also edit without losing their changes (the target's core `record` may fit), open `references/tools.md` to weigh whether a tool earns its cost, and again before writing or changing a tool, a `record`, or the step that calls it.
-
-## Split the work
-
-The entry is read on every run; every other file is read only when its condition comes up. Keep the entry the smallest complete always-read contract: the background and intent needed to interpret every branch; the purpose, use trigger, and operating boundary; rules every branch uses, or unconditional pointers to their canonical owners; current inputs; completion evidence; and, for each other file, the exact condition for opening it, decidable from the current task before opening it — a next action, a confirmed state, or a question asked, in the entry's own words. Keep it within about 20,000 characters: after Claude Code compacts a long conversation it re-attaches only about the first 5,000 tokens of each skill it had started and only the last few files read or edited, so what lies past them drops out just when the work has run longest, and a reference read earlier must be reopened rather than recalled.
-
-Move a block into its own file when a run can tell from its current task or stage that it does not need the block yet — a stage's detail before that stage starts, the handling of a rare case — and the reading saved exceeds the navigation and rereading cost. Never put apart things that must be judged together, whatever their length.
-
-A host decides from the frontmatter's `name` and `description` whether to start a skill, some hosts from the name alone, and each host keeps its own setting for who may start it. Before deciding how many skills the work needs, before writing or changing any of these, before adding, moving, or splitting a reference, module, target, or file a host reads at a fixed path, and before writing or changing either side of a hand-off between skills, open `references/package-parts.md`; when the user wants to know or improve how reliably a skill starts, open `references/start-rate.md`.
-
-## Write prose another AI can act on
-
-The text is the skill's interface: what it says decides what the AI does, and its order decides what the AI understands first. Design it as you would a tool — precise, and no longer than its job.
-
-### Show the whole first
-
-Open every file, and every section whose parts make one whole, with what it is for and how its parts fit — purpose, flow or structure, direction and why — before any detail. A reader takes a file in from the top, sometimes from its first screen alone, and keeps the order it sees: given the whole first, its thinking follows each detail into place; given details first, it must read to the end and infer the whole, and each reader infers a different one. A file opened on a condition begins with one line saying what it owns and when it is read, and a long one lists its sections at the top.
-
-Where the parts make one flow — stages that follow, return, or resume in a later session, skills that hand work to one another, the steps of one procedure, parts that depend on each other — that opening is a short map, as this skill's work cycle is: each part with the section or file that holds its rules, every check the work must pass as a part of its own, and each transition, a failed check's included, saying in words where it starts, what triggers it, and where it leads, since a reader takes a drawing one line at a time. The sections then follow the map's order under its names, so the map indexes them instead of summarizing beside them: each transition points to the section that owns its details and exceptions and never directs a move those conditions forbid, and a rule several parts share sits once, before them or where they point to it. A whole that fits in one short list needs no other map. An order spread through paragraphs is rebuilt differently by each reader, and its last step, usually the check, is the first one dropped.
-
-### Let intent carry the judgment
-
-Give the reader the destination, why it matters, and the criteria and boundaries for choosing its own route, and what must not happen, by its nature and why, not as a closed list. Be specific only where the result needs exactly that step — an exact form, a closed set of values or required items, a procedure, or an order, state, external effect, or approval that changes the result — or where the intent would not lead the reader to it, and there use the form most likely to be followed, below. Text past that costs: each listed step reads as a duty, some drop under load, among many instructions only the most surface-level get followed, an unlisted case has nothing to reason from, and the reader stops using the judgment that could have found a better route than the writer foresaw. For instance, "open the door, read the sign, take the left corridor, and if the second door is locked…" fails at the first turn it did not foresee; "follow the signs to the restroom, and if a door is locked or wrong, go back to the signs instead of trying doors" gives the destination, how to choose, and the dead end.
-
-Keep what one judgment needs — its purpose, criterion, boundary, and any example — together where that judgment is made, call each thing by one name throughout, say what a word such as *this* or *as needed* points to, and use no name that only your conversation with the user defined. A reader cannot reliably assemble an intent from scattered mentions, reads two names as two things, fills a vague word with its own guess, and knows nothing that was said while the skill was written.
-
-Apply §5 and §9 of `references/skill-evolution-method.md` before adding a rule, exception, or tool to patch a failure.
-
-### Put a wall where the work can go wrong
-
-A wall is what a wrong turn hits and what lets someone trust the work was understood and done: a tool's check, a saved test's item, or a boundary a reviewer can test. Where a skill's own result can drift from its criteria — a document, a plan, a review — end its work by checking that result against those criteria before presenting it: with a tool where *Decide what a tool should own* gives one, by a reread against the criteria for the rest. The wall belongs where the drift happens.
-
-### Give each block the form its content asks
-
-Prose for reasons and judgment, a table for things compared on the same attributes, a code block for a map, a template, or an exact form; but a numbered list only where the order must hold, since a reader takes numbering as an order to follow, and, for a long procedure whose place the reader must not lose, a checklist it copies into its own work and ticks off. One section holds one stage or one judgment, under a heading that says what it decides or does in the words the text uses elsewhere. Keep one convention for headings, labels, and emphasis across the package, since the reader learns the layout from the first file it opens, and save emphasis for what changes behavior when missed, since emphasis on everything marks nothing. A document the skill writes for a later reader takes its form the same way, given in the skill through the shapes below.
-
-A reader copies what it sees more faithfully than what it is told, so wherever a shape repeats, show it, and mark an example as one, since an unmarked example is read as the whole:
+## The work
 
 ```text
-parallel kinds of one thing  → a block per kind, the same fields in each      none gets merged or dropped
-a result that needs judgment → one example, with what in it is fixed marked   a small template
-a result that must match     → the form itself, its fields and order fixed    a large template, or the tool that prints it
+UNDERSTAND  what should be different for the user                        § Understand
+   ├─ a new skill ───────→ COMPOSE, then WRITE                          § Compose, § Write
+   └─ an existing skill ─→ CHANGE                                       § Change
+   ▼
+CHECK       read it as the AI that will use it                          § Check
+   ├─ a finding ─→ fix it where it began, then CHECK again
+   ▼
+PRESENT     what it now does, what you checked, what is still unknown   § Present
+   ├─ the user wants to see it work ─→ references/test.md
+   └─ feedback or a failed run ─→ CHANGE
 ```
 
-## Review before you present or build
+Join where the user is, and open these only when their moment comes:
 
-A draft drifts toward what was easiest to write, and its author reads it with intentions the next AI will not have. Review is the wall that stops that drift before it leaves your hands, and each result goes to the user with how you reviewed it and what that found.
+| When | Open |
+|---|---|
+| before writing or changing a script | `references/scripts.md` |
+| before writing or changing a name, a description, or who may start the skill, and when placing or sharing it | `references/hosts.md` |
+| the work involves more than one skill or a project that maintains them over time, or it holds a `.skill-rails-build.json` or `skill-package.json` from an older Skill Rails | `references/long-term.md` |
+| the user wants the skill tried, compared, or its tests kept | `references/test.md` |
+| the user wants to know or improve how reliably the skill starts | `references/start-rate.md` |
 
-- When: before you present a plan or a source change to the user as the outcome of their request, and right before a build, over the whole target as it will ship, since changes reviewed one at a time can still pull against each other. A question or a progress note while you work is not such a result. Size the review to what could drift: an edit that changes no meaning needs a reread of it in context; a plan or change that can alter what the AI using the target skill decides or does needs all three checks below: read as the AI that uses it, hold it to this skill, and check for regressions.
-- Read as the AI that uses it — the reading test — and do this read yourself: from the target's canonical entry, following its declared reading conditions with only the inputs that AI would have, trace one or two realistic tasks through what the change touches — a saved one from `tests/tasks.md` beside the target's descriptor or the manifest where one fits — noting what the source tells that AI to do, skip, and leave unknown, crediting only what a line actually says, not what you meant; for a plan, trace what the plan would have the source say. This read needs no build or install, and it is not the test of the installed skill. Where the traced behavior departs from the intent, the source is missing a condition, a reason, or an owner.
-- Hold it to this skill: check the result against *Decide what a tool should own*, *Split the work*, *Write prose another AI can act on*, and the reference that owns what the change touched, and across them for what no single section owns: two places that pull the same step different ways, or a sentence that stops what another requires. Check against their text, not your memory of it: reread any part you can no longer quote, since a criterion recalled late in a long session is where drift hides.
-- Check for regressions: when the result replaces existing text or behavior, compare it with what it replaces. A regression is the loss or narrowing of anything the user's current requirements still need — a purpose, a constraint, or what a rule covered. Keep a removal only when you can show that what it did is no longer needed or is still done elsewhere; restore any other loss at its owner.
-- A finding names its place, the misreading or failure it leads to, and why; "it could confuse" without a scene is not a finding, and finding nothing is a valid result.
-- Fix at the owner, not where the symptom showed: a missing condition goes to the step that needs it, a fact the reader got wrong may belong to a tool, and removing or clarifying beats adding a rule. After a fix, review again from the entry as above, because a fix can break text it did not touch, and stop when a pass finds nothing left to fix; when the same sentence needs a third fix, decide with method §9.2 what is missing instead of rewording it.
-- Another reviewer: only when the user asks, also give the review to another agent, briefed and weighed as method §10 describes; when a wrong change would be costly, or fixes keep failing on the same premise, recommend one in your report instead of starting it unasked.
-- Build validation and a tool's development tests are the walls for the exact parts; this review covers how the AI uses them, and neither replaces the test of the installed skill.
+## Understand
 
-## Build, test, and deliver when the user asks
+Start from what is already there. When the user wants a conversation or notes turned into a skill, take the steps, the inputs and results, and above all the corrections they made, since those show where an AI goes wrong on its own.
 
-A source package with no built folder is a complete result of authoring, and a request to change what the skill does is a source change, even when a built folder or installed copy exists. Building, and the testing and delivery that depend on it, start only when the user asks, never to finish a change; a build request covers the work requested with it and does not carry over to a later change unless the user made it a standing instruction. Until then every built or installed copy stays behind the source, so say so when a change makes it so, and what a build would prove stays `unproven`. A test uses the delivered skill, so a request to test settles the route first when none is recorded, then builds, carries that route out on this machine, and tests; measuring how often the skill starts is not such a test, since it reads the source and needs no build.
+Read the request for the outcome and the limits the user set. A method they name is one way to get there unless they made it a limit; if you have grounds for a better one, say so. Ask only what you cannot find out and what would change the skill, in one round, with the answer you would choose. Decide the rest yourself and tell them what you decided. The purpose and scope stay theirs.
 
-Open `references/build-and-deliver.md` before building or running `check`, whenever the user wants to choose, change, or carry out a delivery route, and before claiming delivery. Open `references/test.md` before testing, before stating what behavior evidence covers, and at an adoption or release decision.
+Then settle what the skill has to add. A capable AI already knows how to work; what it lacks is this user's rules, forms, facts, and the traps they have met. Write those and leave out what it would do anyway. Some needs belong elsewhere: a fact every session needs goes in the project's `CLAUDE.md` or `AGENTS.md`, and an action that must happen every time without exception goes in a hook, because a skill is read and judged, not enforced.
 
-## Repository operations
+A skill does what its description says and nothing the user would be surprised by. Keep secrets out of it, and have it ask before an effect the user has not chosen, such as sending, paying, publishing, or deleting.
 
-The installed skill carries one closed authoring CLI. Set `<skill-root>` to the directory containing this `SKILL.md`, keep the working directory at the project root that holds the source package (the folder containing `source/` for a package started with this skill), and run `node "<skill-root>/scripts/skill-rails-cli/src/core/cli.mjs"` with no arguments, `help`, or `--help` to recover the current forms of inspect, overview, build, check, and start-rate. Use overview only to answer a person's question about the whole package, and do not save its output as another source of truth.
+## Compose
+
+**Script or prose.** Give a step to a script when its result follows exactly from its inputs and a slip would change what gets written or done next: totals, dates, IDs, fixed file forms, checking many files against fixed rules. Decide this while designing, not after runs have shown the slips. Keep in prose what needs meaning: which case applies, whether something is good enough, whether an action is safe. When one step needs both, split it: the AI judges and passes its judgment in, and the script does the exact rest. A script that only makes the AI restate its judgment earns nothing.
+
+**One home per fact.** A price, a form, or a rule is stated in one place, and everywhere else points there. When a script or data file holds it, the prose does not repeat it. Two statements of one rule look harmless on the day they are written; a later change updates one of them, and the next AI follows whichever it read last.
+
+**Entry or reference.** `SKILL.md` is read on every run, so it holds what every run needs: what the skill is for and why, a map of the work, the rules every task uses, and for each other file the condition for opening it, one the reader can decide from the task in hand. Move a block into `references/` when the usual task can tell it does not need it, such as one variant among several, a later stage, or a rare case. Keep together what one judgment needs, however long. A split saves nothing if the usual task ends up opening the piece anyway, so follow that task and count what it opens. When it opens a long file for a few facts, a script that prints just those facts often saves more than another split.
+
+Keep `SKILL.md` under about 20,000 characters with the most important rules early: after a long session is compacted, Claude Code brings back only about the first 5,000 tokens of a skill and the few files read last.
+
+**One skill or several.** Separate what starts on its own, in its own session or at its own request, or what must be judged by someone who did not do the work. Stages that always run together stay in one skill.
+
+## Write
+
+**Show the whole first.** Open the skill, and every file in it, with what it is for and how its parts fit, before any detail. A reader who has the whole places each detail as it comes; one who does not builds its own whole from the details, and each reader builds a different one. Where stages follow, return, or hand over, draw a short map as above, with the check as a stage of its own and with where a failure leads; an order spread through paragraphs loses its last step first. The sections then follow the map's order and names, and a long reference lists its sections at the top.
+
+**Let intent carry the judgment.** Give the goal, why it matters, and the limits, and leave the route open. Be exact only where the result needs exactly that: a fixed form, a closed set of values, an order that changes the outcome, an approval. A list of cases gives the reader nothing for the case it left out, and every extra instruction makes the others easier to drop. "Follow the signs, and if a door is locked go back to the signs" survives a building that "left, then the second door on the right" does not.
+
+**Put a wall where the work goes wrong.** Where a result can drift from what was asked, end that work with a check against the criteria: a script where the rule is exact, a reread of the result where it is not. One wall at the right place beats a warning in every section.
+
+**Give content the form it asks for.** Prose for reasons and judgment, a table for things compared on the same points, a numbered list only where order matters. Readers copy what they see more faithfully than what they are told, so show a form that repeats: the exact template when it must match, one example marked as an example when it needs judgment.
+
+Call each thing by one name throughout. Use no name that only your conversation with the user explains.
+
+## Change
+
+Make sure you have the original. A folder placed by an installer, a plugin, or claude.ai sync is a copy that its next update overwrites, so find where it comes from. If Git does not hold the current version, keep a copy to compare with and return to, outside any folder a host reads skills from. Make a large change to a skill in daily use in such a copy too, and put it in place once it is checked, so that nobody runs it half changed.
+
+Read the whole skill before editing it, along with any skill it shares files or hands work to. Place anything new by *Compose* and *Write*, as if it had been there from the start, and correct what it makes untrue. For a fault, ask first what let it happen. It may be a missing condition, a sentence that invited the mistake, two rules that pull apart, exact work left to prose, or nothing in the skill at all. What the user reports is evidence of the cause, not the wording of the rule.
+
+Make the smallest change that does it:
+
+- If a rule already covers the area, change that rule. If two reports share a cause, one rule replaces both. If an existing sentence invited the mistake, correct or remove it. Add only what none of these can do.
+- When a new rule takes over an area, the older statements of it go, wherever they are. A rule left in a second file is the usual leftover.
+- When a value, a name, a file, a behavior, or the place of a text changes, find every place that states it, relies on it, or points to it by name: entry, references, scripts, templates, tests, other skills. Leave no old version behind.
+- When the same sentence needs a third fix, stop rewording. Say in one sentence what the problem is, and look for a missing condition, a wrong home, work that belongs to a script, or a purpose the user has not settled.
+
+To shorten a skill, first list what its rules make the reader do, then show where each one lives afterward. What can go is repetition, what a capable AI does unprompted, and cases an intent already covers. A rule whose reason you do not know is not yet shown to be useless; look for the reason or ask.
+
+## Check
+
+Do this yourself before you present a new skill or a change, sized to what could go wrong; a typo needs one reread in place. Check against the files as they are now, not your memory of them.
+
+1. **Follow a real task.** Take the usual one, and one that touches what you changed. Start at `SKILL.md` with only what the using AI would have, and credit only what a line says. Note what it opens, runs, skips, and has to guess. A file opened for nothing, a guess that changes the result, or a step nothing leads to is a finding.
+2. **Compare with what it answers and replaces.** Everything the user asked for or gave in notes is there. For a change, go through the old text too: everything it made the reader do is still done, or you can say why it is no longer needed.
+3. **Look across.** Find two places that state the same rule, or that pull one step in different directions, a pointer to something moved or renamed, and rules you made up. Remove what you made up, or tell the user it is your suggestion.
+4. **Run what runs.** Run each new or changed script on realistic input, including an awkward one, without really sending, paying, or deleting anything. Then run `node <this skill's folder>/scripts/check-skill.mjs <skill folder>...` with every folder you changed and those that share its files. It reports a broken name or description, paths that lead nowhere, files nothing mentions, and files at the same path that differ between skills; without Node.js, look for these yourself.
+
+A finding names the place and what goes wrong because of it. "It could confuse" without such a scene is not one, and finding nothing is a valid result. Fix each at its cause, check again what the fix touched, and stop when a pass finds nothing left to fix.
+
+If a wrong change would be costly, or your fixes keep failing on the same assumption, suggest a review by another AI; run one when the user asks. Give it the purpose, the user's limits, and the files, but not the answer you expect. Weigh each finding against the text yourself: another AI's opinion is material, not a verdict.
+
+## Present
+
+Tell the user, in their language and in words that need no knowledge of this skill, what the skill now does or does differently, what you decided for them, what you checked and found, and what is still unknown, including an installed copy that still holds the old version. Reading a skill does not show that an AI follows it, and one good run does not show that it always will, so say which of these you have. When only use can settle an open point, offer the smallest trial that would.
+
+Commit, publish, or install for others only when the user asks.

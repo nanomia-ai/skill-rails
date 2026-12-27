@@ -819,3 +819,28 @@ v2.4.1(E-057 "Sonnet 5.6 시험과 v2.4.1"): 만들어지는 스킬의 벽 문�
 - 실사 시험: Claude Code 2.1.358 `claude -p`, 실제 설치기로 프로젝트 범위 설치, Orca 터미널, 판정 Opus 5.6 high(버전을 가림). Sonnet 5.6 medium으로 v2.3.0·v2.4.0 16회를 돌렸고, 되돌린 후보로 Sonnet 3회·Opus 5.5 3회를 돌렸다. 결과와 판정은 E-057에 있다. 산출물은 시험 뒤 지웠다.
 
 v2.4.1 release·설치: release commit `060b2895c41a8700fe56330ab08ab2cccd70b44c`, annotated tag `v2.4.1`의 peeled commit이 같다(`git ls-remote`). 공식 `npx skills@latest add nanomia-ai/skill-rails --global --skill skill-rails --agent codex claude-code --yes`로 다시 설치했다(`~/.agents/skills/skill-rails`, Claude Code는 symlink, 설치기 평가 Gen Safe·Socket 0 alerts·Snyk Low). 설치본 내장 CLI의 `check --out`은 Node 24.18.0과 22.23.4에서 package `2.4.1`, tree `81e1946d251b4f97b001d83bb2049efa1b7301562fe58ec7f3c92e72a94f839b`, artifact-intact였다.
+
+## v3.0.0 후보 — 한 폴더에서 바로 만드는 구조 (E-058, 미배포)
+
+이 절이 위의 빌드·영수증·inspect·record에 관한 현재 주장을 대체한다. 그 증거는 tag `v2.4.1`까지의 제품에만 적용된다.
+
+### Proven
+
+- **도구 시험.** `npm test` 9개 통과. `check-skill`은 정상 폴더 통과, 깨진 설명·긴 설명·다른 이름·없는 SKILL.md 거부, 없는 경로와 가리키지 않는 파일 알림, 짧은 데이터까지 포함한 사본 차이, 같은 스킬의 두 사본에서 다른 `SKILL.md`를 확인한다. `start-rate`는 가짜 호스트로 이전 판과 같은 계약을 확인한다.
+- **크기.** AI가 읽는 파일은 75,354자에서 약 32,000자, `SKILL.md`는 19,890자에서 약 12,800자가 되었다. 배포 파일은 34개에서 10개다.
+- **실사용(Claude Code `claude -p`, 프로젝트 범위 사본, `--setting-sources project`, medium).**
+  - devflow를 여섯 번 이어 고치기: Opus 5.6 2회. 판정 기준과 결과는 E-058에 있다. 판정은 Opus 5.6 high가 이름을 가리고 순서를 바꿔 했고, 사본 일치와 글 양은 직접 쟀다.
+  - 고친 devflow 쓰기: Sonnet 5.6 6장면씩 2회, 모두 의도한 상태 파일과 다음 담당으로 끝났다.
+  - 노트로 새 스킬 만들기: Opus 5.6 2회, Sonnet 5.6 1회. 셋 모두 폴더 하나에 만들었고, 계산은 스크립트, 값은 데이터 파일 하나에 두었으며, 시험하지 않은 것을 그렇다고 말했다. `check-skill`에서 나온 것은 없다.
+  - 저장 과제 "기존 스킬에 규칙 추가"와 "동료가 넣은 회귀": Opus 5.6 1회씩 모든 항목을 지켰다.
+- **실사용(Codex 0.180.0-alpha, gpt-6-luna medium, `exec`, 전역 사본은 설정으로 끔).** 같은 두 과제 1회씩. 회귀의 원인과 빠진 6,500원을 코드와 입력을 읽어 짚었고 고치지 않았다. 총합 140,900이 134,400이 된다는 숫자는 대지 않았고 테스트도 돌리지 않았다고 밝혔다. 이전 판은 3회 모두 이 회귀를 놓쳤지만 요청 문구가 달라 직접 비교는 아니다. 환불 과제는 도구·글·테스트를 함께 고쳤으나, 저장된 입력을 다시 돌려 본 기록은 없다(그 항목은 보이지 않음).
+- **배포 전 재검토(Opus 5.6 medium, `claude -p`, 장면마다 2회, 모두 22회, 약 15 USD).** 문장이 있을 때와 없을 때를 견준 결과는 E-058의 표에 있다. 문장을 넣고 다시 본 것은 사본에서 고치기와 시작 과제 제안 둘이다. 그 실행에는 나중에 뺀 문장 몇 개도 함께 있었다. 문장 없이 처음 시험한 한 번은 하위 AI를 기다리다 끝나서, 제안한 과제만 보고 판정했다.
+- **Codex 설명 표시.** 0.180의 `debug prompt-input`은 기본으로 이름만, `features.omit_skill_descriptions=false`면 설명도 보인다.
+
+시험의 원문 기록은 저장소 밖에 두고 커밋하지 않았다.
+
+### Unproven
+
+- 실제 설치기(`npx skills`)로 설치한 3.0.0의 사용, 자동 시작 비율, 압축 뒤 행동, 대화형 화면에서의 행동
+- 고친 뒤의 마지막 문구(*Change*의 "글이 놓인 자리")가 남은 가리킴을 줄이는지
+- 옛 원본 패키지를 옮기는 절차의 실제 실행, `references/start-rate.md`를 따르는 실제 조정, Codex에서 새 스킬 만들기

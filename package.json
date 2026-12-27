@@ -1,9 +1,9 @@
 {
   "name": "@nanomia/skill-rails",
-  "version": "2.4.1",
+  "version": "3.0.0",
   "private": true,
   "license": "Apache-2.0",
-  "description": "Greenfield AI-first skill authoring and standalone skill runtime experiments.",
+  "description": "A skill for creating, changing, and maintaining AI agent skills.",
   "type": "module",
   "engines": {
     "node": ">=22"

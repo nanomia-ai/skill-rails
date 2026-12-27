@@ -2,33 +2,22 @@
 
 문서 상태: 교체형 현재 snapshot. 버전별 경과는 Git, 결정은 `docs/plan/implementation-evolution-plan_ko.md`, 증거는 `docs/implementation-verification_ko.md`가 소유한다.
 
-최종 갱신: 2026-12-26 KST — v2.4.1 release. v2.4.0(E-057: 스킬을 글로 된 도구로 설계: 전체 먼저, 의도가 판단을 이끎; 내용마다 주인 하나; 참고 문서를 작업 단위로 재구성; entry 본문 19,600자 이하)을 실사 시험을 거쳐 배포했다. 이어 Sonnet 5.6 시험에서 드러난 표류 한 구절(만들어지는 스킬이 결과마다 대조 보고를 붙이게 한 문장)을 v2.4.1에서 되돌렸다.
+최종 갱신: 2026-12-28 KST — 3.0.0 후보 구현과 시험, 배포 전 재검토 완료, 미커밋·미배포(E-058).
 
 ## 현재 위치
 
-- Root와 authoring package version은 `2.4.1`, Node 범위는 `>=22`(E-052), 외부 runtime dependency는 없다. 마지막 공개·설치 버전은 `v2.4.1`이며 공식 경로는 `nanomia-ai/skill-rails` repository의 `npx skills@latest`다. npm registry publish는 하지 않았다. 라이선스는 Apache-2.0(루트 `LICENSE`, 배포 SKILL.md frontmatter)이다.
-- v2.0.0은 기계적 분리를 mode가 아니라 선언한 도구로 표현한다(E-042). 원문 형식은 `schemaVersion: 2`이고 v1 원문은 전환 안내와 함께 거부한다. 산문 target 산출물은 `SKILL.md`·`references/`·선언한 도구·receipt뿐이며, record runtime은 `record`를 선언한 target에만 있다. `prepare-record`·observer·packet·fallback은 제품에서 제거됐고 재현은 tag `v1.3.7`에서 한다.
-- 저작 스킬은 작업 흐름도, "Decide what a tool should own"의 기준, "Split the work", "Write prose another AI can act on", "Review before you present or build"를 entry에 둔다. entry는 압축 뒤 Claude Code가 다시 붙이는 범위 안(본문 19,600자 이하, 테스트가 지킴)에 둔다(E-057). 나머지는 이렇게 둔다.
-  - 도구가 값을 하는지 저울질, 설계·연결, record 작성: `references/tools.md`
-  - `start-rate` 측정·조정: `references/start-rate.md`
-  - 별도 스킬과 단계, 이름·설명·시작 설정, 참고 문서·모듈·`files`, 스킬 사이 넘기기: `references/package-parts.md`
-  - 새 package 시작: `references/new-package.md`
-  - 경로·빌드·증명·기록·설치: `references/build-and-deliver.md`. 시험·채택: `references/test.md`. 시험 과제는 target descriptor 옆 `tests/tasks.md`에 원본과 함께 두며 배포되지 않는다(E-053).
-- Canonical authoring source는 `source/`(manifest `source/skill-package.json`, target `source/targets/skill-rails/`), 선택형 판단 원문은 module `source/modules/skill-evolution-method_ko.md`, generated tracked skill은 `skills/skill-rails/`다. 테스트 전용 pilot과 fixture는 `tests/fixtures/`에 있다. v1 마일스톤 결과(`evals/`)와 v0.4.3 legacy capsule(`legacy/`)은 tag `v2.0.8`의 같은 경로에서 복구한다.
-- 기본 `npm test`는 46개 중 45 pass, 1 skip(호스트 symlink 권한)이다. Node 22·24·26에서 같다. 구조 검사는 fresh AI 행동이나 실제 effect를 대신 증명하지 않는다. 실제 installer·Claude Code·Codex로 한 bounded 실사용 관찰은 `docs/implementation-verification_ko.md` v2.0.0 절에 있다.
+- 3.0.0 후보는 원본·빌드 구조를 없애고 `skills/skill-rails/` 하나를 원본이자 설치 대상으로 둔다. 구조와 각 파일의 역할은 `docs/skill-rails_ko.md`에 있다.
+- 마지막 공개·설치 버전은 `v2.4.1`이다. 공식 경로는 `nanomia-ai/skill-rails` repository의 `npx skills@latest`이고 npm registry에는 발행하지 않았다. Node 범위는 `>=22`, 외부 의존성은 없다. 라이선스는 Apache-2.0이다.
+- 검사는 `npm test`(9개)와 `node skills/skill-rails/scripts/check-skill.mjs skills/skill-rails`다. 후자의 LOOK 두 건(`agents/openai.yaml`, `scripts/run.mjs`)은 다른 스킬의 파일을 말하는 것이라 정상이다.
 
 ## 정확한 다음 진입
 
-1. v2.4.1 배포 뒤: 다음 변경은 실제 사용에서 나온 실패 장면에서 시작한다. 실사 시험이 남긴 두 버전 공통의 약점은 반복될 때만 다룬다: 판정어 번역, 이름 과제를 경로로 넘기는 시험, 대체 문장을 위임으로 받아 기록 문서 생성, Codex gpt-6-luna가 저장된 입력으로 회귀를 찾지 못함, Sonnet이 모호한 "진행해 줘"를 빌드 요청으로 읽음.
-2. 추가 synthetic flow, matrix, schema, harness를 열지 않는다. 두 번째 record 출력이나 다중 파일 안전 기록의 실제 필요, 도구 증식 신호, 설치 route의 도구 손실이 관찰되면 E-042의 재검토 조건으로 돌아간다.
-3. Force/history rewrite는 계속 금지한다. legacy capsule과 v1 결과의 HEAD 삭제는 승인되어 수행했으며(E-049), 복원은 별도 승인이 필요하다. README는 사용자가 요청할 때만 바꾼다(v2.2.0에서 현재 제품 기준으로 새로 씀).
+1. 사용자의 결정을 기다린다: 커밋·배포, README를 새 구조에 맞게 고칠지. README 두 파일은 아직 원본·빌드 구조를 설명한다.
+2. 그 뒤의 변경은 실제 사용에서 나온 실패 장면에서 시작한다. 추가 시험 장치, 통계, 보기 화면을 만들지 않는다.
+3. 다른 호스트(Gemini 등)는 사용자가 정할 때 더한다.
+4. 알려진 소비자 `devflow`는 옛 원본 형식을 쓴다. 옮길지는 그 프로젝트에서 사용자가 정한다.
+5. Force/history rewrite는 계속 금지한다. README는 사용자가 요청할 때만 바꾼다.
 
 ## 아직 unproven
 
-- E-057: 최신 Codex(이름만 보임)에서 skill-rails의 시작률, 압축 뒤 실제 행동, 대화형 TUI의 행동, sol 모델, Codex에서 새 원리의 효과
-
-- 반복성, 도구 채택의 산문 대비 총비용·품질 효과, 대화형 Codex의 질문 뒤 정지, 고친 description의 선택 효과
-- 진화 방법 원문의 탐색 이득, 넓은 host 행동, 저작 과정 효율 — 이전 버전에서 이어진 `unproven`
-- 시험 과제와 `start-rate`(E-053·E-054): Codex 위의 설명 조정 흐름, 다른 모델, 사용자 수준·프로젝트 수준 경쟁 스킬과의 경합, 과제가 많을 때의 비용과 측정 비용에 대한 사용자의 부담감, 바뀐 동점 규칙의 실행 재시험
-- `--beside`·`Replies`·패키지 과제(E-055): `Replies`와 패키지 과제를 따르는 실제 시험 실행, 곁의 스킬이 많을 때의 호스트 선택, 이웃 설명을 함께 고치는 흐름. 리뷰의 원문 대조(E-056)가 긴 세션에서 내는 효과
-- POSIX capsule mode restoration
+`docs/implementation-verification_ko.md`의 "v3.0.0 후보" 절에 있다.
