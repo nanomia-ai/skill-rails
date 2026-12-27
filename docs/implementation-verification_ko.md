@@ -839,11 +839,13 @@ v2.4.1 release·설치: release commit `060b2895c41a8700fe56330ab08ab2cccd70b44c
 - **방향을 몇 단어씩 적은 판(Opus 5.6 medium).** E-058의 다섯 장면을 1회씩 다시 돌려 모두 의도대로 움직였다. 스킬 줄이기는 앞뒤 2회씩, 원하는 방향을 적은 새 스킬 만들기는 1회이며 결과는 E-058에 있다.
 - **Codex 설명 표시.** 0.180의 `debug prompt-input`은 기본으로 이름만, `features.omit_skill_descriptions=false`면 설명도 보인다.
 
+- **이전과 배포.** GitHub 이전 기능으로 `nanomia-ai/skill-rails`를 `jmp-develop/skill-rails`로 옮겼다(저장소 id가 같고, 이전 앞뒤의 `git ls-remote` 전체가 같으며, 릴리스 16개가 남았다). Release commit `21fda62090e262947292cc0de96b8c579db602b7`과 annotated tag `v3.0.0`의 peeled commit이 같다. 빈 프로젝트 둘에 새 주소와 옛 주소로 각각 `npx skills@latest add … --skill skill-rails --agent codex claude-code --yes`를 돌렸고, 두 번 모두 `.agents/skills`와 `.claude/skills`의 내용이 원본과 같았다(줄바꿈 차이는 빼고 견줌).
+
 시험의 원문 기록은 저장소 밖에 두고 커밋하지 않았다.
 
 ### Unproven
 
 - Codex의 sol medium 이상에서의 행동. 2026-12-28 현재 이 계정은 `gpt-5.6-sol`~`gpt-6.3-sol`과 `gpt-6.3-astra`를 모두 거절한다. 위의 `gpt-6-luna` 결과는 사용자가 정한 기준보다 낮은 모델의 것이다
-- 실제 설치기(`npx skills`)로 설치한 3.0.0의 사용, 자동 시작 비율, 압축 뒤 행동, 대화형 화면에서의 행동
+- 설치기로 설치한 사본으로 한 실제 작업(내용이 원본과 같은 것만 확인), 전역 설치, 자동 시작 비율, 압축 뒤 행동, 대화형 화면에서의 행동
 - 고친 뒤의 마지막 문구(*Change*의 "글이 놓인 자리")가 남은 가리킴을 줄이는지
 - 옛 원본 패키지를 옮기는 절차의 실제 실행, `references/start-rate.md`를 따르는 실제 조정, Codex에서 새 스킬 만들기
