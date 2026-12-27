@@ -39,7 +39,7 @@ Create each document when it first has something to hold. When a decision explai
 
 Skill Rails before version 3 kept the original in `source/`, described by `source/skill-package.json`, and built `skills/<name>/` from it. In such a project the built folder, marked by `.skill-rails-build.json`, is not the original: an edit there is lost at the next build. Ask the user which they want, even for a small change:
 
-- **Keep the old form.** Edit `source/` and build with the old tool, from tag `v2.4.1` of github.com/nanomia-ai/skill-rails checked out in a separate folder: `node <that folder>/skills/skill-rails/scripts/skill-rails-cli/src/core/cli.mjs --help`.
+- **Keep the old form.** Edit `source/` and build with the old tool, from tag `v2.4.1` of github.com/jmp-develop/skill-rails checked out in a separate folder: `node <that folder>/skills/skill-rails/scripts/skill-rails-cli/src/core/cli.mjs --help`.
 - **Move over.** The built folders are complete skills, so they become the originals, as follows.
 
 1. Make sure each built folder matches its source. `.skill-rails-build.json` in the folder lists the SHA-256 of every delivered file and of every source it was built from. If a source is newer than the build, carry that difference into the built folder; if the built folder was edited by hand, ask which version is right.

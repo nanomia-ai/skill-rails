@@ -159,7 +159,7 @@ It adds a short section to `AGENTS.md` saying when to read and update these docu
 ## Getting started
 
 ```bash
-npx skills@latest add nanomia-ai/skill-rails
+npx skills@latest add jmp-develop/skill-rails
 ```
 
 `skills` is a tool that installs skills into many AI tools. During installation you can choose which AI tools to use and where to install. The install command and Skill Rails's check scripts need Node.js 22 or later. Once it is installed, open the project where you want to build a skill and tell the AI what skill you want.

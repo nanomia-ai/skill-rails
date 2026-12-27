@@ -820,7 +820,7 @@ v2.4.1(E-057 "Sonnet 5.6 시험과 v2.4.1"): 만들어지는 스킬의 벽 문�
 
 v2.4.1 release·설치: release commit `060b2895c41a8700fe56330ab08ab2cccd70b44c`, annotated tag `v2.4.1`의 peeled commit이 같다(`git ls-remote`). 공식 `npx skills@latest add nanomia-ai/skill-rails --global --skill skill-rails --agent codex claude-code --yes`로 다시 설치했다(`~/.agents/skills/skill-rails`, Claude Code는 symlink, 설치기 평가 Gen Safe·Socket 0 alerts·Snyk Low). 설치본 내장 CLI의 `check --out`은 Node 24.18.0과 22.23.4에서 package `2.4.1`, tree `81e1946d251b4f97b001d83bb2049efa1b7301562fe58ec7f3c92e72a94f839b`, artifact-intact였다.
 
-## v3.0.0 후보 — 한 폴더에서 바로 만드는 구조 (E-058, 미배포)
+## v3.0.0 — 한 폴더에서 바로 만드는 구조 (E-058)
 
 이 절이 위의 빌드·영수증·inspect·record에 관한 현재 주장을 대체한다. 그 증거는 tag `v2.4.1`까지의 제품에만 적용된다.
 

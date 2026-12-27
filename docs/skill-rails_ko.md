@@ -1,6 +1,6 @@
 # Skill Rails 제품 경계
 
-문서 상태: 현재 채택된 경계 (3.0.0 후보, 미배포)
+문서 상태: 현재 채택된 경계 (3.0.0)
 
 ## 목적
 
@@ -37,7 +37,7 @@ Skill Rails는 AI가 쓸 스킬을 만들고, 고치고, 오래 유지하게 돕
 
 ## 배포와 권한
 
-- Repository와 package identity는 `nanomia-ai/skill-rails`와 private metadata `@nanomia/skill-rails`, 스킬 이름은 `skill-rails`다. 공개 전달은 repository 기반 `npx skills@latest`이며 npm registry에 발행하지 않는다.
+- Repository와 package identity는 `jmp-develop/skill-rails`(2026-12-28 사용자 결정으로 `nanomia-ai`에서 이전)와 private metadata `@nanomia/skill-rails`, 스킬 이름은 `skill-rails`다. 공개 전달은 repository 기반 `npx skills@latest`이며 npm registry에 발행하지 않는다.
 - Release, push, 전역 설치 교체, 공개 identity와 `latest` 전환은 사용자의 명시 승인 범위에서만 한다. Force push와 history rewrite는 승인되지 않았다. README는 사용자가 요청할 때만 바꾼다.
 
 구현 결정과 그 이유는 Evolution 문서가, 증거는 verification 문서가 소유한다.

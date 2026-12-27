@@ -158,7 +158,7 @@ tests/card-statement/tasks.md      # 테스트 과제와 합격 기준(스킬과
 ## 시작하기
 
 ```bash
-npx skills@latest add nanomia-ai/skill-rails
+npx skills@latest add jmp-develop/skill-rails
 ```
 
 `skills`는 여러 AI 도구에 스킬을 설치해 주는 도구입니다. 설치 과정에서 사용할 AI 도구와 설치 위치를 고를 수 있습니다. 설치 명령과 Skill Rails의 검사 스크립트를 실행하려면 Node.js 22 이상이 필요합니다. 설치가 끝나면 스킬을 만들 프로젝트에서 만들고 싶은 스킬을 AI에게 이야기하면 됩니다.
