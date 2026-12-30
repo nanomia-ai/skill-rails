@@ -16,7 +16,7 @@ Each skill can be installed and read alone, so what it needs belongs inside its 
 
 ## What the project remembers
 
-A later session has only the files. For one small skill the skill itself and Git are enough. When a project maintains a set of skills over months, offer once to add the documents below, and add them only if the user agrees; if the project already keeps such documents, follow its way.
+A later session has only the files. What you learned about the user's intent and what their key words mean belongs there as well; kept only in your own memory, it never reaches a session that starts somewhere else. For one small skill the skill itself and Git are enough. When a project maintains a set of skills over months, offer once to add the documents below, and add them only if the user agrees; if the project already keeps such documents, follow its way.
 
 Put this section in the project's `AGENTS.md`, creating the file if needed and keeping what is there, in the project's language. If the project has a `CLAUDE.md`, Claude Code reads that instead, so give it a line `@AGENTS.md`.
 
@@ -27,7 +27,7 @@ Read `docs/current.md` first and the others only when the task needs them. Each 
 
 | Document | Holds | When to write |
 |---|---|---|
-| `docs/current.md` | what each skill and shared file is for, where they are installed, open questions | replace in place with the change that makes it untrue; no history |
+| `docs/current.md` | what the user wants from the set, their key words and where each is defined, what each skill and shared file is for, where they are installed, open questions | replace in place with the change that makes it untrue; no history |
 | `docs/decisions/<topic>.md` | one choice: the answer now, what else was weighed, what would reopen it | when losing the reason would make someone undo it or argue it again |
 | `docs/plans/<topic>.md` | unfinished work: purpose, limits, when it is done | when another session must continue; delete it once done |
 | `docs/changes/<date>-<topic>.md` | what a test or trial showed for one change | when the evidence matters later; otherwise the commit message is enough |
@@ -37,11 +37,13 @@ Skills are edited where they are. Shared files are identical copies; <the comman
 
 Create each document when it first has something to hold. When a decision explains why a rule exists, read it before removing the rule.
 
+Before someone else takes over, or when a long stretch of work ends, check that the files alone tell what the set is for, what the key words mean, and what must not be undone. Offer to have a fresh AI try it, reading only the repository. Fill what is missing in the files the project already keeps, and ask the user rather than guess.
+
 ## From a source package
 
 Skill Rails before version 3 kept the original in `source/`, described by `source/skill-package.json`, and built `skills/<name>/` from it. In such a project the built folder, marked by `.skill-rails-build.json`, is not the original: an edit there is lost at the next build. Ask the user which they want, even for a small change:
 
-- **Keep the old form.** Edit `source/` and build with the old tool, from tag `v2.4.1` of github.com/jmp-develop/skill-rails checked out in a separate folder: `node <that folder>/skills/skill-rails/scripts/skill-rails-cli/src/core/cli.mjs --help`.
+- **Keep the old form.** Edit `source/` and build with the old tool, from commit `060b2895c41a8700fe56330ab08ab2cccd70b44c` (v2.4.1) of github.com/jmp-develop/skill-rails checked out in a separate folder: `node <that folder>/skills/skill-rails/scripts/skill-rails-cli/src/core/cli.mjs --help`.
 - **Move over.** The built folders are complete skills, so they become the originals, as follows.
 
 1. Make sure each built folder matches its source. `.skill-rails-build.json` in the folder lists the SHA-256 of every delivered file and of every source it was built from. If a source is newer than the build, carry that difference into the built folder; if the built folder was edited by hand, ask which version is right.

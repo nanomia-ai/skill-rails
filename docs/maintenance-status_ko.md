@@ -2,12 +2,12 @@
 
 문서 상태: 교체형 현재 snapshot. 버전별 경과는 Git, 결정은 `docs/plan/implementation-evolution-plan_ko.md`, 증거는 `docs/implementation-verification_ko.md`가 소유한다.
 
-최종 갱신: 2026-12-28 KST — 이어서 고치기 시험에서 나온 세 가지를 고쳐 3.0.1 배포(E-058).
+최종 갱신: 2026-12-30 KST — 스킬 16개를 고친 프로젝트의 아쉬운 점을 반영해 3.0.2 배포(E-059).
 
 ## 현재 위치
 
 - 3.0.0은 원본·빌드 구조를 없애고 `skills/skill-rails/` 하나를 원본이자 설치 대상으로 둔다. 구조와 각 파일의 역할은 `docs/skill-rails_ko.md`에 있다.
-- 마지막 공개 버전은 `v3.0.1`이며, 이 컴퓨터에도 공식 설치기로 전역 설치한다. 공식 경로는 `jmp-develop/skill-rails` repository의 `npx skills@latest`이고 npm registry에는 발행하지 않았다. Node 범위는 `>=22`, 외부 의존성은 없다. 라이선스는 Apache-2.0이다.
+- 마지막 공개 버전은 `v3.0.2`이며, 이 컴퓨터에도 공식 설치기로 전역 설치한다. 공식 경로는 `jmp-develop/skill-rails` repository의 `npx skills@latest`이고 npm registry에는 발행하지 않았다. Node 범위는 `>=22`, 외부 의존성은 없다. 라이선스는 Apache-2.0이다.
 - 검사는 `npm test`(9개)와 `node skills/skill-rails/scripts/check-skill.mjs skills/skill-rails`다. 후자의 LOOK 두 건(`agents/openai.yaml`, `scripts/run.mjs`)은 다른 스킬의 파일을 말하는 것이라 정상이다.
 
 ## 정확한 다음 진입
@@ -20,4 +20,4 @@
 
 ## 아직 unproven
 
-`docs/implementation-verification_ko.md`의 "v3.0.0" 절에 있다.
+`docs/implementation-verification_ko.md`의 "v3.0.0" 절과 "v3.0.2" 절에 있다.

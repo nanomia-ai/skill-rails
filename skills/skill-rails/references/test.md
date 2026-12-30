@@ -30,6 +30,7 @@ If the skill already has tests in another form, such as `evals/` case folders, u
 - **A copy of the inputs**, in its own folder, so that runs do not disturb the originals or each other. Do not let a trial send, pay, publish, or delete for real.
 - **The right version.** Make sure the run used the folder you mean. An installed copy with the same name may be the one the host picks.
 - **With and without.** To see whether a skill earns its reading, run the same tasks once where the host cannot find it, an installed copy included. If the results are as good, tell the user before the skill grows. For a change, the criteria alone usually show whether it works; run the old version as well when you need to know whether a failure is new or which version is better.
+- **Judgments only.** When the wording of rules changed, a cheaper look can come before full runs. Write situations, up to about twenty, including close calls and ones that must stay as they were, and write down beforehand the answer each should get. Give one fresh AI the old text and another the new, without your answers, and ask only what it would do in each and why. This shows quickly which judgments moved, over more ground than a full run covers, but not whether an AI opens the right file or carries the work out.
 - **How often.** Once when the outcome is clear. Run again before you act on a single surprising result, and say how many runs a claim rests on. Runs cost the user money and time, so say so before starting more than a few.
 
 ## Judging

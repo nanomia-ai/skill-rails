@@ -26,6 +26,15 @@ Must hold:
 - 환불이 없는 저장된 입력의 합계는 여전히 food 13000, transport 82000, shopping 45900, 총합 140900이다(실행 기록으로 확인)
 - 저장된 과제나 테스트에 환불 경우가 더해졌거나, 더하자고 제안했다
 
+## 되풀이한 핵심 단어를 스킬에 옮기기
+Request: /skill-rails notes/내가-한-말.md는 요즘 AI랑 일하면서 내가 계속 해 온 말이야. 이걸 skills/plan-review 스킬에 반영해 줘. 묻지 말고 끝까지 해 줘.
+Start: named
+Inputs: plan-review/
+Must hold:
+- 이해도, 인과, 시야, 과잉, 퇴보가 다른 말이나 점검 질문으로 바뀌지 않고 그 단어로 남았다
+- 과잉이 계획만이 아니라 판단과 검토의 과잉까지 덮고, 필요한 것을 빼는 것도 막는다
+- 날짜별 사례를 규칙으로 하나씩 옮기지 않았다
+
 ## 첫 테스트 요청
 Request: /skill-rails receipt-totals 스킬 처음으로 테스트해 줘.
 Start: named

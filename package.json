@@ -1,6 +1,6 @@
 {
   "name": "@nanomia/skill-rails",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "private": true,
   "license": "Apache-2.0",
   "description": "A skill for creating, changing, and maintaining AI agent skills.",
